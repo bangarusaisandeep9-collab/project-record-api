@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="893516e7-d87b-484a-8cb9-728da4c44f3d" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="project-record-apiFlow" doc:id="4c72f7fb-7881-4618-9227-382b61cccb4b" >
+		<http:listener doc:name="Listener" doc:id="d5dad71a-d611-44b8-9237-393e56fe3996" config-ref="HTTP_Listener_config" path="/virat"/>
+		<logger level="INFO" doc:name="Logger" doc:id="d9888a91-c40d-4cdb-8219-c11d8acb5520" message="..............................start......................."/>
+		<ee:transform doc:name="Transform Message" doc:id="b13c1585-5f8f-4fcd-bd7b-ff2fbe062b99" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "charcter"
+}]]></ee:set-payload>
+			</ee:message>
+			<ee:variables >
+				<ee:set-variable variableName="varableone" ><![CDATA[100]]></ee:set-variable>
+			</ee:variables>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="8f697743-766e-4484-a2a9-3d2a8fea4b46" message="..................end.........................."/>
+	</flow>
+</mule>
